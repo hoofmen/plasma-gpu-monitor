@@ -57,7 +57,7 @@ PlasmoidItem {
                 Layout.fillWidth: true
                 level: 3
                 horizontalAlignment: Text.AlignHCenter
-                text: "GPU"
+                text: i18n("GPU") // qmllint disable unqualified
             }
 
             Item {
@@ -93,7 +93,7 @@ PlasmoidItem {
             }
 
             SensorRow {
-                label: "Total Usage"
+                label: i18n("Total Usage") // qmllint disable unqualified
                 value: usageSensor.formattedValue
                 swatchColor: Kirigami.Theme.highlightColor
             }
@@ -103,12 +103,12 @@ PlasmoidItem {
                 barColor: root.vramColor
             }
             SensorRow {
-                label: "VRAM Used"
+                label: i18n("VRAM Used") // qmllint disable unqualified
                 value: usedVramSensor.formattedValue
                 swatchColor: root.vramColor
             }
             SensorRow {
-                label: "VRAM Total"
+                label: i18n("VRAM Total") // qmllint disable unqualified
                 value: totalVramSensor.formattedValue
             }
             Kirigami.Separator {
@@ -116,7 +116,7 @@ PlasmoidItem {
                 Layout.topMargin: Kirigami.Units.smallSpacing
             }
             SensorRow {
-                label: "Temperature"
+                label: i18n("Temperature") // qmllint disable unqualified
                 value: temperatureSensor.formattedValue
             }
         }

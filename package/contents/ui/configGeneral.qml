@@ -37,12 +37,12 @@ KCM.SimpleKCM {
     Kirigami.FormLayout {
         QQC2.ComboBox {
             id: gpuCombo
-            Kirigami.FormData.label: "GPU:"
+            Kirigami.FormData.label: i18n("GPU:") // qmllint disable unqualified
             model: page.gpus
             textRole: "text"
             valueRole: "value"
             enabled: count > 0
-            displayText: count > 0 ? currentText : "No GPU detected"
+            displayText: count > 0 ? currentText : i18n("No GPU detected") // qmllint disable unqualified
             currentIndex: page.gpus.findIndex(gpu => gpu.value === page.cfg_gpuIndex)
             onActivated: page.cfg_gpuIndex = currentValue
         }
