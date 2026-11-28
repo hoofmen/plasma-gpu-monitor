@@ -14,6 +14,7 @@ RowLayout {
     spacing: Kirigami.Units.smallSpacing
 
     Rectangle {
+        objectName: "swatch"
         visible: row.swatchColor.a > 0
         Layout.preferredWidth: Kirigami.Units.smallSpacing
         Layout.fillHeight: true
@@ -27,6 +28,7 @@ RowLayout {
     }
 
     PlasmaComponents.Label {
+        objectName: "valueLabel"
         text: row.value || "-"
     }
 }

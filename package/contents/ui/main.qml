@@ -109,6 +109,7 @@ PlasmoidItem {
             }
             Kirigami.Separator {
                 Layout.fillWidth: true
+                Layout.topMargin: Kirigami.Units.smallSpacing
             }
             SensorRow {
                 label: "Temperature"

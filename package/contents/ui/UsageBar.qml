@@ -14,6 +14,7 @@ Rectangle {
     color: Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.15)
 
     Rectangle {
+        objectName: "fill"
         width: parent.width * Math.max(0, Math.min(1, bar.fraction))
         height: parent.height
         radius: parent.radius
