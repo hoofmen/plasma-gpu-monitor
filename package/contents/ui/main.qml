@@ -13,30 +13,31 @@ import org.kde.quickcharts as Charts
 
 PlasmoidItem {
     id: root
+    readonly property string gpu: "gpu/gpu" + Plasmoid.configuration.gpuIndex // qmllint disable missing-property
     readonly property color vramColor: Qt.hsla((Kirigami.Theme.highlightColor.hslHue + 0.5) % 1, Kirigami.Theme.highlightColor.hslSaturation, Kirigami.Theme.highlightColor.hslLightness, 1)
     preferredRepresentation: Plasmoid.formFactor === PlasmaCore.Types.Planar ? fullRepresentation : compactRepresentation
 
     Sensors.Sensor {
         id: usageSensor
-        sensorId: "gpu/gpu0/usage"
+        sensorId: root.gpu + "/usage"
         updateRateLimit: 1000
     }
 
     Sensors.Sensor {
         id: usedVramSensor
-        sensorId: "gpu/gpu0/usedVram"
+        sensorId: root.gpu + "/usedVram"
         updateRateLimit: 1000
     }
 
     Sensors.Sensor {
         id: totalVramSensor
-        sensorId: "gpu/gpu0/totalVram"
+        sensorId: root.gpu + "/totalVram"
         updateRateLimit: 1000
     }
 
     Sensors.Sensor {
         id: temperatureSensor
-        sensorId: "gpu/gpu0/temperature"
+        sensorId: root.gpu + "/temperature"
         updateRateLimit: 1000
     }
 

@@ -3,16 +3,19 @@
     "X-Plasma-API-Minimum-Version": "6.0",
     "KPlugin": {
         "Id": "org.hoofmen.gpumonitor",
-        "Name": "GPU monitor",
+        "Name": "GPU Monitor",
         "Description": "Simple GPU monitor widget for KDE",
-        "Icon": "gpu",
+        "Icon": "utilities-system-monitor",
         "Category": "System Information",
         "Version": "0.1",
         "Authors": [
             {
-                "Name": "Osman H. Romero"
+                "Name": "Osman H. Romero",
+                "Email": "hoofmen@gmail.com"
             }
         ],
-        "License": "GPL-2.0-or-later"
+        "License": "GPL-2.0-or-later",
+        "Website": "https://github.com/hoofmen/plasma-gpu-monitor",
+        "BugReportUrl": "https://github.com/hoofmen/plasma-gpu-monitor/issues"
     }
 } 
