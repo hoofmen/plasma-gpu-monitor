@@ -31,6 +31,12 @@ PlasmoidItem {
         updateRateLimit: 1000
     }
 
+    Sensors.Sensor {
+        id: temperatureSensor
+        sensorId: "gpu/gpu0/temperature"
+        updateRateLimit: 1000
+    }
+
     fullRepresentation: Item {
         Layout.preferredWidth: Kirigami.Units.gridUnit * 12
         Layout.preferredHeight: content.implicitHeight + Kirigami.Units.largeSpacing * 2
@@ -47,7 +53,7 @@ PlasmoidItem {
                 Layout.fillWidth: true
                 level: 3
                 horizontalAlignment: Text.AlignHCenter
-                text: "GPU Usage"
+                text: "GPU"
             }
 
             Item {
@@ -97,12 +103,16 @@ PlasmoidItem {
                 value: usedVramSensor.formattedValue
                 swatchColor: root.vramColor
             }
+            SensorRow {
+                label: "VRAM Total"
+                value: totalVramSensor.formattedValue
+            }
             Kirigami.Separator {
                 Layout.fillWidth: true
             }
             SensorRow {
-                label: "VRAM Total"
-                value: totalVramSensor.formattedValue
+                label: "Temperature"
+                value: temperatureSensor.formattedValue
             }
         }
     }
