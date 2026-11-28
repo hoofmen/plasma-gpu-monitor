@@ -6,6 +6,7 @@
         "Name": "GPU monitor",
         "Description": "Simple GPU monitor widget for KDE",
         "Icon": "gpu",
+        "Category": "System Information",
         "Version": "0.1",
         "Authors": [
             {
