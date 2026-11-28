@@ -7,7 +7,7 @@
         "Description": "Simple GPU monitor widget for KDE",
         "Icon": "utilities-system-monitor",
         "Category": "System Information",
-        "Version": "0.1",
+        "Version": "1.0",
         "Authors": [
             {
                 "Name": "Osman H. Romero",
