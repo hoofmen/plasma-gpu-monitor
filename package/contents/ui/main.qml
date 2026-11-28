@@ -1,3 +1,4 @@
+pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.plasmoid
@@ -9,6 +10,7 @@ import org.kde.quickcharts as Charts
 
 PlasmoidItem {
     id: root
+    readonly property color vramColor: Qt.hsla((Kirigami.Theme.highlightColor.hslHue + 0.5) % 1, Kirigami.Theme.highlightColor.hslSaturation, Kirigami.Theme.highlightColor.hslLightness, 1)
     preferredRepresentation: Plasmoid.formFactor === PlasmaCore.Types.Planar ? fullRepresentation : compactRepresentation
 
     Sensors.Sensor {
@@ -85,8 +87,23 @@ PlasmoidItem {
                 value: usageSensor.formattedValue
                 swatchColor: Kirigami.Theme.highlightColor
             }
-            SensorRow { label: "VRAM Used"; value: usedVramSensor.formattedValue }
-            SensorRow { label: "VRAM Total"; value: totalVramSensor.formattedValue }
+            UsageBar {
+                Layout.topMargin: Kirigami.Units.largeSpacing
+                fraction: totalVramSensor.value > 0 ? usedVramSensor.value / totalVramSensor.value : 0
+                barColor: root.vramColor
+            }
+            SensorRow {
+                label: "VRAM Used"
+                value: usedVramSensor.formattedValue
+                swatchColor: root.vramColor
+            }
+            Kirigami.Separator {
+                Layout.fillWidth: true
+            }
+            SensorRow {
+                label: "VRAM Total"
+                value: totalVramSensor.formattedValue
+            }
         }
     }
 }
