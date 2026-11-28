@@ -26,6 +26,27 @@ GPU (Radeon RX 9070 XT).
 
 ## Installation
 
+### From a release
+
+Download the latest `.plasmoid` file from the
+[Releases page](https://github.com/hoofmen/plasma-gpu-monitor/releases/latest)
+and install it:
+
+```bash
+kpackagetool6 -t Plasma/Applet -i plasma-gpu-monitor-<version>.plasmoid
+```
+
+Then right-click the desktop → **Add or Manage Widgets…** → search for
+**GPU Monitor**.
+
+To upgrade to a newer release, use `-u` instead of `-i` and restart Plasma
+so the running widget picks up the change:
+
+```bash
+kpackagetool6 -t Plasma/Applet -u plasma-gpu-monitor-<version>.plasmoid
+systemctl --user restart plasma-plasmashell
+```
+
 ### From source
 
 ```bash
@@ -66,6 +87,19 @@ qmltestrunner -input tests
 `plasmoidviewer` is part of the `plasma-sdk` package; `qmllint` and
 `qmltestrunner` ship with Qt 6 (on Arch-based systems in
 `/usr/lib/qt6/bin`).
+
+### Building a release
+
+A `.plasmoid` is a zip of the contents of `package/`, with
+`metadata.json` at the root of the archive. Bump `Version` in
+`package/metadata.json`, then build it:
+
+```bash
+bsdtar --format zip -cf plasma-gpu-monitor-<version>.plasmoid -C package metadata.json contents
+```
+
+Install the built file with `kpackagetool6 -u` (see above) to check it
+before publishing.
 
 ## License
 
