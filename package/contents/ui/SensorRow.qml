@@ -1,0 +1,32 @@
+import QtQuick
+import QtQuick.Layouts
+import org.kde.plasma.components as PlasmaComponents
+import org.kde.kirigami as Kirigami
+
+RowLayout {
+    id: row
+
+    property string label
+    property string value
+    property color swatchColor: "transparent"
+
+    Layout.fillWidth: true
+    spacing: Kirigami.Units.smallSpacing
+
+    Rectangle {
+        visible: row.swatchColor.a > 0
+        Layout.preferredWidth: Kirigami.Units.smallSpacing
+        Layout.fillHeight: true
+        color: row.swatchColor
+    }
+
+    PlasmaComponents.Label {
+        Layout.fillWidth: true
+        text: row.label
+        elide: Text.ElideRight
+    }
+
+    PlasmaComponents.Label {
+        text: row.value || "-"
+    }
+}

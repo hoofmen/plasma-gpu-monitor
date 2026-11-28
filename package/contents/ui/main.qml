@@ -80,38 +80,13 @@ PlasmoidItem {
                 }
             }
 
-            RowLayout {
-                Layout.fillWidth: true
-                PlasmaComponents.Label {
-                    text: "Total Usage"
-                    Layout.fillWidth: true
-                }
-                PlasmaComponents.Label {
-                    text: usageSensor.formattedValue || "-"
-                }
+            SensorRow {
+                label: "Total Usage"
+                value: usageSensor.formattedValue
+                swatchColor: Kirigami.Theme.highlightColor
             }
-
-            RowLayout {
-                Layout.fillWidth: true
-                PlasmaComponents.Label {
-                    text: "VRAM Usage"
-                    Layout.fillWidth: true
-                }
-                PlasmaComponents.Label {
-                    text: usedVramSensor.formattedValue || "-"
-                }
-            }
-
-            RowLayout {
-                Layout.fillWidth: true
-                PlasmaComponents.Label {
-                    text: "VRAM Total"
-                    Layout.fillWidth: true
-                }
-                PlasmaComponents.Label {
-                    text: totalVramSensor.formattedValue || "-"
-                }
-            }
+            SensorRow { label: "VRAM Used"; value: usedVramSensor.formattedValue }
+            SensorRow { label: "VRAM Total"; value: totalVramSensor.formattedValue }
         }
     }
 }
