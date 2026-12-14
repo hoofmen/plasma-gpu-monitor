@@ -11,18 +11,9 @@ RowLayout {
 
     property string label
     property string value
-    property color swatchColor: "transparent"
 
     Layout.fillWidth: true
     spacing: Kirigami.Units.smallSpacing
-
-    Rectangle {
-        objectName: "swatch"
-        visible: row.swatchColor.a > 0
-        Layout.preferredWidth: Kirigami.Units.smallSpacing
-        Layout.fillHeight: true
-        color: row.swatchColor
-    }
 
     PlasmaComponents.Label {
         Layout.fillWidth: true

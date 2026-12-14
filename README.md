@@ -9,9 +9,10 @@ built-in System Monitor widgets.
 
 ## Features
 
-- GPU usage ring
-- VRAM usage bar with used / total
+- GPU and VRAM usage rings, side by side
+- VRAM used / total
 - GPU temperature
+- GPU power draw
 - GPU selection for systems with more than one GPU
 - Follows your Plasma color scheme
 
@@ -21,8 +22,8 @@ built-in System Monitor widgets.
 - KDE's system stats service (`ksystemstats`), which ships with Plasma
 
 The widget reads the same GPU sensors as Plasma's System Monitor, so it
-works with any GPU that System Monitor can show. Tested on a single AMD
-GPU (Radeon RX 9070 XT).
+works with any GPU that System Monitor can show. Readings your GPU doesn't
+provide show as "-". Tested on a single AMD GPU (Radeon RX 9070 XT).
 
 ## Installation
 

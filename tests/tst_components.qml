@@ -13,10 +13,8 @@ TestCase {
     when: windowShown
 
     Component {
-        id: barComponent
-        UsageBar {
-            width: 200
-        }
+        id: gaugeComponent
+        RingGauge {}
     }
     Component {
         id: rowComponent
@@ -25,50 +23,26 @@ TestCase {
         }
     }
 
-    function test_bar_fill_follows_fraction() {
-        const bar = createTemporaryObject(barComponent, this, {
-            fraction: 0.25
-        });
-        compare(findChild(bar, "fill").width, 50);
-    }
-
-    function test_bar_fill_is_clamped_data() {
+    function test_gauge_percent_text_data() {
         return [
-            {
-                tag: "negative",
-                fraction: -1,
-                expected: 0
-            },
-            {
-                tag: "over 100%",
-                fraction: 2,
-                expected: 200
-            },
+            { tag: "no reading yet", value: undefined, expected: "-" },
+            { tag: "zero is a reading", value: 0, expected: "0%" },
+            { tag: "rounds down", value: 5.14, expected: "5%" },
+            { tag: "rounds up", value: 99.5, expected: "100%" },
         ];
     }
-    function test_bar_fill_is_clamped(data) {
-        const bar = createTemporaryObject(barComponent, this, {
-            fraction: data.fraction
-        });
-        compare(findChild(bar, "fill").width, data.expected);
+    function test_gauge_percent_text(data) {
+        const gauge = createTemporaryObject(gaugeComponent, this, { value: data.value });
+        compare(findChild(gauge, "percentLabel").text, data.expected);
+    }
+
+    function test_row_shows_value() {
+        const row = createTemporaryObject(rowComponent, this, { value: "15.9 GiB" });
+        compare(findChild(row, "valueLabel").text, "15.9 GiB");
     }
 
     function test_row_shows_dash_without_value() {
-        const row = createTemporaryObject(rowComponent, this, {
-            label: "VRAM"
-        });
+        const row = createTemporaryObject(rowComponent, this, { label: "VRAM" });
         compare(findChild(row, "valueLabel").text, "-");
-    }
-
-    function test_row_swatch_hidden_by_default() {
-        const row = createTemporaryObject(rowComponent, this);
-        verify(!findChild(row, "swatch").visible);
-    }
-
-    function test_row_swatch_shown_with_color() {
-        const row = createTemporaryObject(rowComponent, this, {
-            swatchColor: "red"
-        });
-        verify(findChild(row, "swatch").visible);
     }
 }

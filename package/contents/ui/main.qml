@@ -5,11 +5,9 @@ pragma ComponentBehavior: Bound
 import QtQuick
 import QtQuick.Layouts
 import org.kde.plasma.plasmoid
-import org.kde.plasma.components as PlasmaComponents
 import org.kde.kirigami as Kirigami
 import org.kde.ksysguard.sensors as Sensors
 import org.kde.plasma.core as PlasmaCore
-import org.kde.quickcharts as Charts
 
 PlasmoidItem {
     id: root
@@ -20,6 +18,12 @@ PlasmoidItem {
     Sensors.Sensor {
         id: usageSensor
         sensorId: root.gpu + "/usage"
+        updateRateLimit: 1000
+    }
+
+    Sensors.Sensor {
+        id: usedPercentSensor
+        sensorId: root.gpu + "/usedPercent"
         updateRateLimit: 1000
     }
 
@@ -41,6 +45,20 @@ PlasmoidItem {
         updateRateLimit: 1000
     }
 
+    // GPUs publish power as "power1", "power" or both. Prefer "power1": on
+    // some AMD cards "power" also exists but always reads 0 W.
+    Sensors.Sensor {
+        id: power1Sensor
+        sensorId: root.gpu + "/power1"
+        updateRateLimit: 1000
+    }
+
+    Sensors.Sensor {
+        id: powerSensor
+        sensorId: root.gpu + "/power"
+        updateRateLimit: 1000
+    }
+
     fullRepresentation: Item {
         Layout.preferredWidth: Kirigami.Units.gridUnit * 12
         Layout.preferredHeight: content.implicitHeight + Kirigami.Units.largeSpacing * 2
@@ -49,7 +67,9 @@ PlasmoidItem {
 
         ColumnLayout {
             id: content
-            anchors.fill: parent
+            anchors.top: parent.top
+            anchors.left: parent.left
+            anchors.right: parent.right
             anchors.margins: Kirigami.Units.largeSpacing
             spacing: Kirigami.Units.smallSpacing
 
@@ -60,64 +80,33 @@ PlasmoidItem {
                 text: i18n("GPU") // qmllint disable unqualified
             }
 
-            Item {
+            RowLayout {
                 Layout.alignment: Qt.AlignHCenter
-                Layout.preferredWidth: Kirigami.Units.gridUnit * 6
-                Layout.preferredHeight: Layout.preferredWidth
+                Layout.bottomMargin: Kirigami.Units.smallSpacing
+                spacing: Kirigami.Units.largeSpacing * 2
 
-                Charts.PieChart {
-                    anchors.fill: parent
-                    fromAngle: -180
-                    toAngle: 180
-                    range {
-                        from: 0
-                        to: 100
-                        automatic: false
-                    }
-                    thickness: Kirigami.Units.gridUnit * 0.5
-                    smoothEnds: true
-                    backgroundColor: Kirigami.ColorUtils.linearInterpolation(Kirigami.Theme.backgroundColor, Kirigami.Theme.textColor, 0.15)
-
-                    valueSources: Charts.SingleValueSource {
-                        value: usageSensor.value ?? 0
-                    }
-                    colorSource: Charts.SingleValueSource {
-                        value: Kirigami.Theme.highlightColor
-                    }
+                RingGauge {
+                    label: i18n("Usage") // qmllint disable unqualified
+                    value: usageSensor.value
                 }
-
-                PlasmaComponents.Label {
-                    anchors.centerIn: parent
-                    text: usageSensor.formattedValue || "-"
+                RingGauge {
+                    label: i18n("VRAM") // qmllint disable unqualified
+                    value: usedPercentSensor.value
+                    ringColor: root.vramColor
                 }
             }
 
             SensorRow {
-                label: i18n("Total Usage") // qmllint disable unqualified
-                value: usageSensor.formattedValue
-                swatchColor: Kirigami.Theme.highlightColor
-            }
-            UsageBar {
-                Layout.topMargin: Kirigami.Units.largeSpacing
-                fraction: totalVramSensor.value > 0 ? usedVramSensor.value / totalVramSensor.value : 0
-                barColor: root.vramColor
-            }
-            SensorRow {
-                label: i18n("VRAM Used") // qmllint disable unqualified
-                value: usedVramSensor.formattedValue
-                swatchColor: root.vramColor
-            }
-            SensorRow {
-                label: i18n("VRAM Total") // qmllint disable unqualified
-                value: totalVramSensor.formattedValue
-            }
-            Kirigami.Separator {
-                Layout.fillWidth: true
-                Layout.topMargin: Kirigami.Units.smallSpacing
+                label: i18n("VRAM") // qmllint disable unqualified
+                value: totalVramSensor.value > 0 ? usedVramSensor.formattedValue + " / " + totalVramSensor.formattedValue : ""
             }
             SensorRow {
                 label: i18n("Temperature") // qmllint disable unqualified
                 value: temperatureSensor.formattedValue
+            }
+            SensorRow {
+                label: i18n("Power") // qmllint disable unqualified
+                value: power1Sensor.status === Sensors.Sensor.Ready ? power1Sensor.formattedValue : powerSensor.formattedValue
             }
         }
     }
