@@ -27,6 +27,15 @@ provide show as "-". Tested on a single AMD GPU (Radeon RX 9070 XT).
 
 ## Installation
 
+### From the KDE Store
+
+Right-click the desktop → **Add or Manage Widgets…** → **Get New Widgets…**
+→ **Download New Plasma Widgets**, then search for **GPU Monitor** and
+install it.
+
+It's also on the web at
+[store.kde.org/p/2382982](https://store.kde.org/p/2382982/).
+
 ### From a release
 
 Download the latest `.plasmoid` file from the
